@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  /* Nothing in this app may be smaller than 16px. */
+  --text-xs: 1rem; --text-sm: 1rem; --text-xs--line-height: 1.4; --text-sm--line-height: 1.4;
+  --color-page: #eaeef1; --color-panel: #ffffff; --color-ink: #14212b; --color-muted: #4b5b68; --color-line: #ccd5dc;
+  --color-brand: #0b5d57; --color-brand-dark: #08443f; --color-soft: #e0eeec;
+  --color-good: #146c34; --color-good-soft: #dff3e5; --color-bad: #b3191b; --color-bad-soft: #fde7e7; --color-warn: #7a4300; --color-warn-soft: #fdeecb;
+}
+@layer base {
+  html, body, #root { height: 100% }
+  body { background: var(--color-page); color: var(--color-ink); font-size: 16px; font-variant-numeric: tabular-nums; user-select: none; overflow: hidden }
+  button:not(:disabled), summary, select { cursor: pointer }
+  :focus-visible { outline: 3px solid #1d6fd8; outline-offset: 2px }
+  th { text-align: left; font-weight: 600; color: var(--color-muted) }
+  h1, h2 { text-wrap: balance }
+}
+@layer components {
+  .field { @apply h-12 w-full rounded-md border border-[#8496a3] bg-white px-3 text-[17px] }
+  .field:disabled { @apply bg-page text-muted }
+  .tbl { @apply w-full border-collapse }
+  .tbl th { @apply sticky top-0 bg-panel px-3 py-2 border-b-2 border-line whitespace-nowrap }
+  .tbl td { @apply px-3 py-2 border-b border-line align-middle }
+  .tbl .n { @apply text-right whitespace-nowrap }
+}
+@keyframes rise { from { transform: translateY(8px); opacity: 0 } }
+.rise { animation: rise .14s ease-out }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none } }
